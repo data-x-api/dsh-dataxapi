@@ -1,0 +1,41 @@
+{
+  "name": "@dataxapi/dsh",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: connects DataXAPI's remote MCP server and adds a skill for public data from Douyin, Xiaohongshu, WeChat Official Accounts, Weibo, Bilibili, Zhihu, TikTok, YouTube and more.",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "DataXAPI <support@dataxapi.com>",
+  "homepage": "https://dataxapi.com/?ref=dsh-plugin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/data-x-api/dsh-dataxapi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/data-x-api/dsh-dataxapi/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "douyin",
+    "xiaohongshu",
+    "wechat",
+    "social-media-data"
+  ],
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "LICENSE",
+    "README.md",
+    "README.en.md"
+  ],
+  "scripts": {
+    "test": "node --test test/plugin.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

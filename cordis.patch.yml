@@ -1,0 +1,22 @@
+# DataXAPI for DeepSeek Harness.
+# 1. Connects DataXAPI's remote MCP server (Streamable HTTP) through DSH's own MCP client.
+#    Its five tools appear as mcp__dataxapi__find, describe, call, read_more and account.
+#    find and describe (which endpoint, its parameters and price) need no key; call needs
+#    DATAXAPI_API_KEY in the environment DSH starts from.
+# 2. Registers the bundled skill (skills/dataxapi-data/SKILL.md) through DSH's filesystem
+#    skill provider, with this package's skills directory as its only root.
+- insert:
+    - id: dataxapi-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: dataxapi
+        transport: streamable-http
+        url: https://api.dataxapi.com/mcp?ch=dsh-plugin
+        headers: !!js "process.env.DATAXAPI_API_KEY ? { Authorization: 'Bearer ' + process.env.DATAXAPI_API_KEY.trim() } : {}"
+        toolCallTimeoutMs: 120000
+    - id: dataxapi-skill
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: dataxapi
+        includeDefaultRoots: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@dataxapi/dsh/package.json')), 'skills')
