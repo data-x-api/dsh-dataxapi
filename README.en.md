@@ -7,7 +7,9 @@ Public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Cha
 The plugin does two things:
 
 1. Connects DataXAPI's remote MCP server (`https://api.dataxapi.com/mcp`) through dsh's own MCP client, which gives the model five tools: `mcp__dataxapi__find`, `describe`, `call`, `read_more` and `account`.
-2. Adds one skill, `dataxapi-data`: find the endpoint and state the price first, then fetch; without a key, tell the user how to get one.
+2. Adds two skills:
+   - `dataxapi-data`: find the endpoint and state the price first, then fetch; without a key, tell the user how to get one.
+   - `dataxapi-topic-comments`: given a topic, search Douyin and Xiaohongshu (optionally Bilibili, Weibo, Zhihu), pull comments on the top posts and write a summary of what people say, after stating the most it can cost.
 
 ## Install
 

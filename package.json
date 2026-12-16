@@ -1,6 +1,6 @@
 {
   "name": "@dataxapi/dsh",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek Harness plugin: connects DataXAPI's remote MCP server and adds a skill for public data from Douyin, Xiaohongshu, WeChat Official Accounts, Weibo, Bilibili, Zhihu, TikTok, YouTube and more.",
   "main": "index.js",
   "license": "MIT",

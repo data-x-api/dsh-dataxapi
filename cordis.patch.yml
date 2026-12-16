@@ -3,7 +3,7 @@
 #    Its five tools appear as mcp__dataxapi__find, describe, call, read_more and account.
 #    find and describe (which endpoint, its parameters and price) need no key; call needs
 #    DATAXAPI_API_KEY in the environment DSH starts from.
-# 2. Registers the bundled skill (skills/dataxapi-data/SKILL.md) through DSH's filesystem
+# 2. Registers the bundled skills (skills/*/SKILL.md) through DSH's filesystem
 #    skill provider, with this package's skills directory as its only root.
 - insert:
     - id: dataxapi-mcp

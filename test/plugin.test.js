@@ -26,13 +26,16 @@ test("the patch connects the MCP server and the skill root", () => {
   assert.match(patch, /resolve\('@dataxapi\/dsh\/package\.json'\)/);
 });
 
-test("the skill has the frontmatter DSH requires", () => {
-  const text = fs.readFileSync(path.join(root, "skills/dataxapi-data/SKILL.md"), "utf8");
-  const front = text.match(/^---\n([\s\S]*?)\n---\n/);
-  assert.ok(front, "frontmatter");
-  assert.match(front[1], /^name: dataxapi-data$/m);
-  assert.match(front[1], /^description: .+/m);
-});
+for (const name of ["dataxapi-data", "dataxapi-topic-comments"]) {
+  test(`the ${name} skill has the frontmatter DSH requires`, () => {
+    const text = fs.readFileSync(path.join(root, `skills/${name}/SKILL.md`), "utf8");
+    const front = text.match(/^---\n([\s\S]*?)\n---\n/);
+    assert.ok(front, "frontmatter");
+    assert.match(front[1], new RegExp(`^name: ${name}$`, "m"));
+    assert.match(front[1], /^description: .+/m);
+    assert.match(front[1], /^whenToUse: .+/m);
+  });
+}
 
 async function rpc(session, id, method, params) {
   const res = await fetch(MCP, {
